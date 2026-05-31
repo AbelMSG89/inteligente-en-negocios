@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BI Agent · Habla con tus datos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 26V12" />
+                    <path d="M12 26V6" />
+                    <path d="M20 26V16" />
+                    <path d="M28 26V10" />
+                    <path d="M2 28h28" />
+                </svg>
+            </div>
+            <div>
+                <h1>BI Agent</h1>
+                <p>Habla con tus datos en lenguaje natural</p>
+            </div>
+        </div>
+        <div class="status">
+            <div class="status-pill" id="status-pill">
+                <span class="dot"></span>
+                <span id="status-text">Conectando…</span>
+            </div>
+            <div class="model-pill" id="model-pill">modelo: —</div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <section class="card">
+                <h3>Sugerencias</h3>
+                <ul class="samples" id="samples"></ul>
+            </section>
+
+            <section class="card">
+                <h3>Esquema</h3>
+                <div class="schema" id="schema"></div>
+            </section>
+        </aside>
+
+        <section class="workspace">
+            <div class="card prompt-card">
+                <div class="prompt-header">
+                    <h2>Pregunta de negocio</h2>
+                    <span class="hint">Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para ejecutar</span>
+                </div>
+                <textarea
+                    id="question"
+                    rows="3"
+                    placeholder="Ej. Compara las ventas vs el gasto en marketing por región el año pasado"
+                ></textarea>
+                <div class="prompt-actions">
+                    <button id="ask-btn" class="btn primary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14" />
+                            <path d="m13 5 7 7-7 7" />
+                        </svg>
+                        Ejecutar agente
+                    </button>
+                    <button id="clear-btn" class="btn ghost">Limpiar</button>
+                </div>
+            </div>
+
+            <div id="loading" class="card loading hidden">
+                <div class="spinner"></div>
+                <div>
+                    <p class="loading-title" id="loading-title">El agente está pensando…</p>
+                    <p class="loading-sub" id="loading-sub">Generando SQL desde tu pregunta</p>
+                </div>
+            </div>
+
+            <div id="error" class="card error hidden"></div>
+
+            <div id="results" class="results hidden">
+                <div class="kpi-row" id="kpi-row"></div>
+
+                <div class="card chart-card">
+                    <div class="chart-header">
+                        <h3 id="chart-title">Resultado</h3>
+                        <div class="chart-tools">
+                            <select id="chart-type-select" class="select"></select>
+                            <button class="btn ghost small" id="download-csv">CSV</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>SQL generado</h3>
+                            <button class="btn ghost small" id="copy-sql">Copiar</button>
+                        </div>
+                        <pre class="code" id="sql-code"></pre>
+                    </div>
+                    <div class="card">
+                        <h3>Traza del agente</h3>
+                        <div id="attempts" class="attempts"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Tabla de resultados</h3>
+                        <span class="muted" id="row-count"></span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table id="result-table"></table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>BI Agent · FastAPI + Ollama + SQLite</span>
+        <a href="/docs" target="_blank">API docs</a>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
